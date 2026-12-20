@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "deeix.plistedit-pro",
   "name": "PlistEdit Pro for Apple plists",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "license": "MIT",
   "winc": ">=0.2.0",
   "description": "Friendly editing support for com.apple.HIToolbox.plist and other Apple property lists.",
@@ -171,6 +171,75 @@
         "platforms": [
           "macos"
         ]
+      },
+      {
+        "id": "sync-editable",
+        "title": "PlistEdit Pro: Sync XML changes back to plist",
+        "command": "${plugin:dir}/bin/plist-tool-linux-x86_64",
+        "args": [
+          "sync",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "output": "notify",
+        "save": "none",
+        "runOnSave": true,
+        "when": {
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
+          ]
+        },
+        "platforms": [
+          "linux"
+        ],
+        "cwd": "${file:dir}"
+      },
+      {
+        "id": "sync-editable",
+        "title": "PlistEdit Pro: Sync XML changes back to plist",
+        "command": "${plugin:dir}/bin/plist-tool-windows-x86_64.exe",
+        "args": [
+          "sync",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "output": "notify",
+        "save": "none",
+        "runOnSave": true,
+        "when": {
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
+          ]
+        },
+        "platforms": [
+          "windows"
+        ],
+        "cwd": "${file:dir}"
+      },
+      {
+        "id": "sync-editable",
+        "title": "PlistEdit Pro: Sync XML changes back to plist",
+        "command": "${plugin:dir}/bin/plist-tool-macos",
+        "args": [
+          "sync",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "output": "notify",
+        "save": "none",
+        "runOnSave": true,
+        "when": {
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
+          ]
+        },
+        "platforms": [
+          "macos"
+        ],
+        "cwd": "${file:dir}"
       }
     ],
     "menus": [
@@ -180,8 +249,8 @@
           "tab",
           "editor"
         ],
-        "title": "PlistEdit Pro: Convert binary plist to XML",
-        "icon": "winc:file-code",
+        "title": "PlistEdit Pro: Open editable XML copy",
+        "icon": "winc:sync",
         "when": {
           "fileNames": [
             "com.apple.HIToolbox.plist"
@@ -207,8 +276,8 @@
       {
         "command": "convert-to-xml",
         "where": "toolbar",
-        "title": "Convert binary plist to XML",
-        "icon": "winc:file-code",
+        "title": "Open editable XML copy",
+        "icon": "winc:sync",
         "when": {
           "fileNames": [
             "com.apple.HIToolbox.plist"

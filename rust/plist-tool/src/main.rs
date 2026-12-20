@@ -24,35 +24,18 @@ fn editable_path(path: &Path) -> PathBuf {
         .join(path.file_name().unwrap_or_default())
 }
 
-fn write_xml(path: &Path, bytes: &[u8], editable: &Path) -> Result<(), Box<dyn std::error::Error>> {
-    // Keep an existing hard link alive. The editable tab and the original path then
-    // continue to refer to the same inode, so saving the editable tab updates the
-    // original plist as well.
-    if editable.exists()
-        || path
-            .parent()
-            .and_then(Path::file_name)
-            .is_some_and(|name| name == EDIT_DIR)
-    {
-        fs::write(path, bytes)?;
-    } else {
-        let tmp = path.with_extension("plist.winc-tmp");
-        fs::write(&tmp, bytes)?;
-        fs::rename(&tmp, path)?;
-    }
+fn atomic_write(path: &Path, bytes: &[u8]) -> Result<(), Box<dyn std::error::Error>> {
+    let tmp = path.with_extension("plist.winc-tmp");
+    fs::write(&tmp, bytes)?;
+    fs::rename(&tmp, path)?;
     Ok(())
 }
 
-fn ensure_editable_link(path: &Path, editable: &Path) -> Result<(), Box<dyn std::error::Error>> {
-    if editable == path {
-        return Ok(());
-    }
+fn ensure_editable_copy(editable: &Path, bytes: &[u8]) -> Result<(), Box<dyn std::error::Error>> {
     if let Some(parent) = editable.parent() {
         fs::create_dir_all(parent)?;
     }
-    if !editable.exists() {
-        fs::hard_link(path, editable)?;
-    }
+    atomic_write(editable, bytes)?;
     Ok(())
 }
 
@@ -60,13 +43,32 @@ fn convert(path: PathBuf) -> Result<(), Box<dyn std::error::Error>> {
     let value = read_path(&path)?;
     let bytes = xml(&value)?;
     let editable = editable_path(&path);
-    write_xml(&path, &bytes, &editable)?;
-    ensure_editable_link(&path, &editable)?;
+    ensure_editable_copy(&editable, &bytes)?;
     println!(
-        "Converted {} to XML; editable view: {}",
+        "Created editable XML view for {}: {}",
         path.display(),
         editable.display()
     );
+    Ok(())
+}
+
+fn sync(path: PathBuf) -> Result<(), Box<dyn std::error::Error>> {
+    let parent = path
+        .parent()
+        .ok_or("editable plist has no parent directory")?;
+    if parent.file_name().and_then(|name| name.to_str()) != Some(EDIT_DIR) {
+        return Ok(());
+    }
+    let original = parent
+        .parent()
+        .ok_or("editable plist has no original directory")?
+        .join(path.file_name().ok_or("editable plist has no file name")?);
+
+    // Parse first so an incomplete or invalid edit can never replace the original.
+    let value = read_path(&path)?;
+    let bytes = xml(&value)?;
+    atomic_write(&original, &bytes)?;
+    println!("Synced {} back to {}", path.display(), original.display());
     Ok(())
 }
 
@@ -102,11 +104,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("convert") => convert(PathBuf::from(
             args.next().ok_or("usage: plist-tool convert FILE")?,
         ))?,
+        Some("sync") => sync(PathBuf::from(
+            args.next().ok_or("usage: plist-tool sync EDITABLE_FILE")?,
+        ))?,
         Some("validate") => validate(PathBuf::from(
             args.next().ok_or("usage: plist-tool validate FILE")?,
         ))?,
         _ => {
-            eprintln!("usage: plist-tool <format|convert|validate> [FILE]");
+            eprintln!("usage: plist-tool <format|convert|sync|validate> [FILE]");
             std::process::exit(2);
         }
     }

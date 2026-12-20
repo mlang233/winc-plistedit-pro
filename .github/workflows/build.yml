@@ -9,20 +9,28 @@ jobs:
       matrix:
         include:
           - os: macos-13
+            platform: macos
             target: aarch64-apple-darwin
-            binary: plist-tool-macos-arm64
+            source_binary: plist-tool
+            bundle_binary: plist-tool-macos
             ext: ''
           - os: macos-13
+            platform: macos
             target: x86_64-apple-darwin
-            binary: plist-tool-macos-x86_64
+            source_binary: plist-tool
+            bundle_binary: plist-tool-macos
             ext: ''
           - os: ubuntu-22.04
+            platform: linux
             target: x86_64-unknown-linux-gnu
-            binary: plist-tool-linux-x86_64
+            source_binary: plist-tool
+            bundle_binary: plist-tool-linux-x86_64
             ext: ''
           - os: windows-2022
+            platform: windows
             target: x86_64-pc-windows-msvc
-            binary: plist-tool-windows-x86_64.exe
+            source_binary: plist-tool.exe
+            bundle_binary: plist-tool-windows-x86_64.exe
             ext: .exe
     runs-on: ${{ matrix.os }}
     steps:
@@ -33,10 +41,17 @@ jobs:
       - run: cargo build --release --manifest-path rust/plist-tool/Cargo.toml --target ${{ matrix.target }}
       - name: Prepare bundle
         shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          BUNDLE_BINARY: ${{ matrix.bundle_binary }}
         run: |
           mkdir -p bundle/plugins/plistedit-pro/bin
-          cp rust/plist-tool/target/${{ matrix.target }}/release/plist-tool${{ matrix.ext }} bundle/plugins/plistedit-pro/bin/${{ matrix.binary }}
-          cp plugins/plistedit-pro/plugin.json plugins/plistedit-pro/README.md bundle/plugins/plistedit-pro/
+          cp rust/plist-tool/target/${{ matrix.target }}/release/${{ matrix.source_binary }} bundle/plugins/plistedit-pro/bin/${{ matrix.bundle_binary }}
+          jq --arg platform "$PLATFORM" --arg tool "$BUNDLE_BINARY" '
+            .permissions |= map(select(type == "string" or ((.command // "") | endswith($tool)))) |
+            .contributes.commands |= map(select((.platforms // []) | index($platform)) | del(.platforms))
+          ' plugins/plistedit-pro/plugin.json > bundle/plugins/plistedit-pro/plugin.json
+          cp plugins/plistedit-pro/README.md bundle/plugins/plistedit-pro/
           cp README.md LICENSE bundle/
       - uses: actions/upload-artifact@v4
         with:
