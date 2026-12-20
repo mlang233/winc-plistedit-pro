@@ -4,7 +4,7 @@ This plugin adds a visible **Convert plist to XML** action for Apple property li
 
 ## macOS
 
-The macOS Apple-silicon Rust helper is bundled in the plugin. No Python, Rust, Cargo, or PATH setup is needed. Use **Convert plist to XML** from the document toolbar or tab/editor menu, then close and reopen the file. The command rewrites the same file atomically as XML while preserving its values.
+The macOS Apple-silicon Rust helper is bundled in the plugin. No Python, Rust, Cargo, or PATH setup is needed. Use **Convert plist to XML** from the document toolbar or tab/editor menu, then winc reopens the converted file automatically. The command rewrites the same file atomically as XML while preserving its values.
 
 ## Other platforms
 
