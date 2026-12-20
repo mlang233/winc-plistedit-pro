@@ -8,13 +8,13 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-14
+          - os: macos-15
             platform: macos
             target: aarch64-apple-darwin
             source_binary: plist-tool
             bundle_binary: plist-tool-macos
             ext: ''
-          - os: macos-14
+          - os: macos-15
             platform: macos
             target: x86_64-apple-darwin
             source_binary: plist-tool
