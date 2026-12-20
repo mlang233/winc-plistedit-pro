@@ -52,6 +52,7 @@ jobs:
             .contributes.commands |= map(select((.platforms // []) | index($platform)) | del(.platforms))
           ' plugins/plistedit-pro/plugin.json > bundle/plugins/plistedit-pro/plugin.json
           cp plugins/plistedit-pro/README.md bundle/plugins/plistedit-pro/
+          cp -R plugins/plistedit-pro/icons bundle/plugins/plistedit-pro/
           cp README.md LICENSE bundle/
       - uses: actions/upload-artifact@v4
         with:

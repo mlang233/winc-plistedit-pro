@@ -2,21 +2,19 @@
 
 A cross-platform [Winc](https://github.com/DEEIX-AI/winc) plugin for friendly editing of Apple property lists, especially `com.apple.HIToolbox.plist`.
 
-The plugin includes a native Rust plist helper. The macOS bundle currently includes a universal Apple Silicon/Intel binary. GitHub Actions builds native Windows and Linux bundles for tagged releases, so users do not need Python, Rust, Cargo, or PATH configuration when installing a platform bundle.
+The plugin includes a native Rust plist helper. GitHub Actions builds separate Apple Silicon, Intel macOS, Windows, and Linux bundles for tagged releases, so users do not need Python, Rust, Cargo, or PATH configuration when installing a platform bundle.
 
 ## Features
 
 - Recognizes `com.apple.HIToolbox.plist` with XML syntax highlighting.
-- Converts XML or binary plists to readable XML and opens an editable view automatically.
+- Converts XML or binary plists to readable XML in the current editor tab.
 - Validates plist files from the command palette.
-- Opens a writable XML copy under `.winc-plistedit/` and synchronizes valid saves back to the original plist automatically.
+- Keeps the original file path and lets the normal Winc save write the edited XML back automatically.
 
 ## Install
 
 Install the platform bundle from a GitHub Release using Winc **Settings → Plugins → Add Plugin**. Release bundles contain only the helper and manifest for the current platform. For development, use the platform-filtered bundle produced by the workflow or place the native helper in `plugins/plistedit-pro/bin` and remove the other platform variants before running Winc's plugin checker.
 
-A binary plist can be converted with **PlistEdit Pro: Convert plist to editable XML**. Winc opens a writable XML copy automatically under `.winc-plistedit/` and makes that copy the active tab. Saving the copy validates the XML and synchronizes it back to the original file through the plugin's `runOnSave` command. Winc's declarative plugin API does not expose a command for closing the source tab, so the source tab may remain visible. It does not need to be closed for editing or saving.
-
-The copy is deliberate. macOS `cfprefsd` can replace preference files atomically, which makes a hard link unreliable for files such as `com.apple.HIToolbox.plist`. Keeping the editable copy stable lets Winc remain editable while each save writes the latest valid XML back to the original path.
+A binary plist can be converted with **PlistEdit Pro: Edit as readable XML**. The current tab is replaced with formatted XML, so there is no second tab to close. Saving uses the same original path and writes the XML directly. Make a backup before editing system preferences because macOS `cfprefsd` may rewrite them while applications are running.
 
 The installable plugin is at `plugins/plistedit-pro/plugin.json`. Release bundles are built by `.github/workflows/build.yml`.
