@@ -1,7 +1,11 @@
 # PlistEdit Pro support for Winc
 
-This plugin makes `com.apple.HIToolbox.plist` open with XML highlighting and two-space indentation. It adds commands to convert an Apple property list, including a binary plist, to editable XML and to validate it.
+This plugin adds a visible **Convert plist to XML** toolbar/menu action for Apple property lists, including binary `com.apple.HIToolbox.plist` files. It also adds validation and XML formatting.
 
-Install with Winc Settings → Plugins → Add Plugin and select this folder or a ZIP of it. Rust and Cargo must be available as `cargo` on the host.
+## Important for binary plists
 
-The conversion command writes the XML atomically to the same path. Make a backup first when working with system preferences. Formatting reads the current document from standard input and emits XML, so it can also be used through Winc's Format Document command.
+Winc must read a file before a plugin can edit it. A binary plist therefore shows Winc's binary-file placeholder when first opened. Use **Convert plist to XML** from the document toolbar or tab/editor menu, then close and reopen the file. The command rewrites the same file atomically as XML while preserving its values.
+
+## Requirements
+
+Rust and Cargo must be available as `cargo` on the host. The first command run downloads the `plist` crate and builds the helper. Later runs reuse the build.

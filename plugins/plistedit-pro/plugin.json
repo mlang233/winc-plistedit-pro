@@ -8,14 +8,131 @@
   "license": "MIT",
   "winc": ">=0.2.0",
   "description": "Friendly editing support for com.apple.HIToolbox.plist and other Apple property lists.",
-  "permissions": ["process"],
-  "requires": [{ "program": "cargo", "message": "Install Rust and Cargo to use the plist commands." }],
+  "permissions": [
+    "process"
+  ],
+  "requires": [
+    {
+      "program": "cargo",
+      "message": "Install Rust and Cargo to use the plist commands."
+    }
+  ],
   "contributes": {
-    "languages": [{ "language": "xml", "fileNames": ["com.apple.HIToolbox.plist"], "editor": { "tabWidth": 2, "formatOnSave": false } }],
-    "formatters": [{ "language": "xml", "command": "cargo run --quiet --release --manifest-path \"${plugin:dir}/rust/plist-tool/Cargo.toml\" -- format", "platforms": ["macos", "linux", "windows"], "formatOnSave": false }],
+    "languages": [
+      {
+        "language": "xml",
+        "fileNames": [
+          "com.apple.HIToolbox.plist"
+        ],
+        "editor": {
+          "tabWidth": 2,
+          "formatOnSave": false
+        }
+      }
+    ],
+    "formatters": [
+      {
+        "language": "xml",
+        "command": "cargo run --quiet --release --manifest-path \"${plugin:dir}/rust/plist-tool/Cargo.toml\" -- format",
+        "platforms": [
+          "macos",
+          "linux",
+          "windows"
+        ],
+        "formatOnSave": false
+      }
+    ],
     "commands": [
-      { "id": "convert-to-xml", "title": "PlistEdit Pro: Convert plist to readable XML", "command": "cargo", "args": ["run", "--quiet", "--release", "--manifest-path", "${plugin:dir}/rust/plist-tool/Cargo.toml", "--", "convert", "${file:path}"], "shell": false, "in": "background", "output": "none", "save": "file", "when": { "extensions": ["plist"] } },
-      { "id": "validate", "title": "PlistEdit Pro: Validate plist", "command": "cargo", "args": ["run", "--quiet", "--release", "--manifest-path", "${plugin:dir}/rust/plist-tool/Cargo.toml", "--", "validate", "${file:path}"], "shell": false, "in": "terminal", "save": "file", "when": { "extensions": ["plist"] } }
+      {
+        "id": "convert-to-xml",
+        "title": "PlistEdit Pro: Convert plist to readable XML",
+        "command": "cargo",
+        "args": [
+          "run",
+          "--quiet",
+          "--release",
+          "--manifest-path",
+          "${plugin:dir}/rust/plist-tool/Cargo.toml",
+          "--",
+          "convert",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "output": "none",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        }
+      },
+      {
+        "id": "validate",
+        "title": "PlistEdit Pro: Validate plist",
+        "command": "cargo",
+        "args": [
+          "run",
+          "--quiet",
+          "--release",
+          "--manifest-path",
+          "${plugin:dir}/rust/plist-tool/Cargo.toml",
+          "--",
+          "validate",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        }
+      }
+    ],
+    "menus": [
+      {
+        "command": "convert-to-xml",
+        "where": [
+          "tab",
+          "editor"
+        ],
+        "title": "PlistEdit Pro: Convert binary plist to XML",
+        "icon": "winc:export",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        }
+      },
+      {
+        "command": "validate",
+        "where": [
+          "tab",
+          "editor"
+        ],
+        "title": "PlistEdit Pro: Validate plist",
+        "icon": "winc:check",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "convert-to-xml",
+        "where": "toolbar",
+        "title": "Convert plist to XML",
+        "icon": "winc:export",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        }
+      }
     ]
   }
 }
