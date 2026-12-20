@@ -1,11 +1,11 @@
 # PlistEdit Pro support for Winc
 
-This plugin adds a visible **Convert plist to XML** toolbar/menu action for Apple property lists, including binary `com.apple.HIToolbox.plist` files. It also adds plist validation.
+This plugin adds a visible **Convert plist to XML** action for Apple property lists, including binary `com.apple.HIToolbox.plist` files, plus plist validation.
 
-## Important for binary plists
+## macOS
 
-Winc must read a file before a plugin can edit it. A binary plist therefore shows Winc's binary-file placeholder when first opened. Use **Convert plist to XML** from the document toolbar or tab/editor menu, then close and reopen the file. The command rewrites the same file atomically as XML while preserving its values.
+The macOS Apple-silicon Rust helper is bundled in the plugin. No Python, Rust, Cargo, or PATH setup is needed. Use **Convert plist to XML** from the document toolbar or tab/editor menu, then close and reopen the file. The command rewrites the same file atomically as XML while preserving its values.
 
-## Requirements
+## Other platforms
 
-Rust and Cargo must be available as `cargo` on the host. The first command run downloads the `plist` crate and builds the helper. Later runs reuse the build.
+Linux and Windows currently use the Cargo fallback and require Rust/Cargo. Platform-native bundled helpers can be added in later releases.

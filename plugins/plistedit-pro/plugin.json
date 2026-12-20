@@ -4,17 +4,15 @@
   "type": "declarative",
   "id": "deeix.plistedit-pro",
   "name": "PlistEdit Pro for Apple plists",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "license": "MIT",
   "winc": ">=0.2.0",
   "description": "Friendly editing support for com.apple.HIToolbox.plist and other Apple property lists.",
   "permissions": [
-    "process"
-  ],
-  "requires": [
+    "process",
     {
-      "program": "cargo",
-      "message": "Install Rust and Cargo to use the plist commands."
+      "kind": "process",
+      "command": "${plugin:dir}/bin/plist-tool-macos-arm64"
     }
   ],
   "contributes": {
@@ -53,7 +51,11 @@
           "extensions": [
             "plist"
           ]
-        }
+        },
+        "platforms": [
+          "linux",
+          "windows"
+        ]
       },
       {
         "id": "validate",
@@ -76,7 +78,52 @@
           "extensions": [
             "plist"
           ]
-        }
+        },
+        "platforms": [
+          "linux",
+          "windows"
+        ]
+      },
+      {
+        "id": "convert-to-xml",
+        "title": "PlistEdit Pro: Convert plist to readable XML",
+        "command": "${plugin:dir}/bin/plist-tool-macos-arm64",
+        "args": [
+          "convert",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "output": "notify",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        },
+        "platforms": [
+          "macos"
+        ]
+      },
+      {
+        "id": "validate",
+        "title": "PlistEdit Pro: Validate plist",
+        "command": "${plugin:dir}/bin/plist-tool-macos-arm64",
+        "args": [
+          "validate",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        },
+        "platforms": [
+          "macos"
+        ]
       }
     ],
     "menus": [
