@@ -12,7 +12,7 @@
     "process",
     {
       "kind": "process",
-      "command": "${plugin:dir}/bin/plist-tool-macos-arm64"
+      "command": "${plugin:dir}/bin/plist-tool-macos"
     }
   ],
   "contributes": {
@@ -87,7 +87,7 @@
       {
         "id": "convert-to-xml",
         "title": "PlistEdit Pro: Convert plist to readable XML",
-        "command": "${plugin:dir}/bin/plist-tool-macos-arm64",
+        "command": "${plugin:dir}/bin/plist-tool-macos",
         "args": [
           "convert",
           "${file:path}"
@@ -108,7 +108,7 @@
       {
         "id": "validate",
         "title": "PlistEdit Pro: Validate plist",
-        "command": "${plugin:dir}/bin/plist-tool-macos-arm64",
+        "command": "${plugin:dir}/bin/plist-tool-macos",
         "args": [
           "validate",
           "${file:path}"
