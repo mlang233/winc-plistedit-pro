@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "deeix.plistedit-pro",
   "name": "PlistEdit Pro for Apple plists",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "license": "MIT",
   "winc": ">=0.2.0",
   "description": "Friendly editing support for com.apple.HIToolbox.plist and other Apple property lists.",
@@ -47,7 +47,7 @@
         ],
         "shell": false,
         "in": "background",
-        "output": "replaceDocument",
+        "output": "notify",
         "save": "file",
         "when": {
           "extensions": [
@@ -68,7 +68,7 @@
         ],
         "shell": false,
         "in": "background",
-        "output": "replaceDocument",
+        "output": "notify",
         "save": "file",
         "when": {
           "extensions": [
@@ -129,7 +129,7 @@
         ],
         "shell": false,
         "in": "background",
-        "output": "replaceDocument",
+        "output": "notify",
         "save": "file",
         "when": {
           "extensions": [

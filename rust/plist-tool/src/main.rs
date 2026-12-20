@@ -17,7 +17,7 @@ fn convert(path: PathBuf) -> Result<(), Box<dyn std::error::Error>> {
     let tmp = path.with_extension("plist.winc-tmp");
     fs::write(&tmp, &bytes)?;
     fs::rename(&tmp, &path)?;
-    io::Write::write_all(&mut io::stdout(), &bytes)?;
+    println!("Converted {} to XML", path.display());
     Ok(())
 }
 
