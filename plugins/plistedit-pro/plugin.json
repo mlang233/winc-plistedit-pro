@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "deeix.plistedit-pro",
   "name": "PlistEdit Pro for Apple plists",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "license": "MIT",
   "winc": ">=0.2.0",
   "description": "Friendly editing support for com.apple.HIToolbox.plist and other Apple property lists.",
@@ -53,8 +53,8 @@
         },
         "save": "file",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         },
         "platforms": [
@@ -78,8 +78,8 @@
         },
         "save": "file",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         },
         "platforms": [
@@ -99,8 +99,8 @@
         "in": "terminal",
         "save": "file",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         },
         "platforms": [
@@ -119,8 +119,8 @@
         "in": "terminal",
         "save": "file",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         },
         "platforms": [
@@ -143,8 +143,8 @@
         },
         "save": "file",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         },
         "platforms": [
@@ -164,8 +164,8 @@
         "in": "terminal",
         "save": "file",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         },
         "platforms": [
@@ -183,8 +183,8 @@
         "title": "PlistEdit Pro: Convert binary plist to XML",
         "icon": "winc:file-code",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         }
       },
@@ -197,8 +197,8 @@
         "title": "PlistEdit Pro: Validate plist",
         "icon": "winc:check",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         }
       }
@@ -210,8 +210,8 @@
         "title": "Convert binary plist to XML",
         "icon": "winc:file-code",
         "when": {
-          "extensions": [
-            "plist"
+          "fileNames": [
+            "com.apple.HIToolbox.plist"
           ]
         }
       }
