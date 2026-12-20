@@ -47,7 +47,7 @@
         ],
         "shell": false,
         "in": "background",
-        "output": "notify",
+        "output": "replaceDocument",
         "save": "file",
         "when": {
           "extensions": [
@@ -68,7 +68,7 @@
         ],
         "shell": false,
         "in": "background",
-        "output": "notify",
+        "output": "replaceDocument",
         "save": "file",
         "when": {
           "extensions": [
@@ -129,7 +129,7 @@
         ],
         "shell": false,
         "in": "background",
-        "output": "notify",
+        "output": "replaceDocument",
         "save": "file",
         "when": {
           "extensions": [
