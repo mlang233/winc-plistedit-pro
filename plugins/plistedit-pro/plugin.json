@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "deeix.plistedit-pro",
   "name": "PlistEdit Pro for Apple plists",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "winc": ">=0.2.0",
   "description": "Friendly editing support for com.apple.HIToolbox.plist and other Apple property lists.",
@@ -30,18 +30,6 @@
         }
       }
     ],
-    "formatters": [
-      {
-        "language": "xml",
-        "command": "cargo run --quiet --release --manifest-path \"${plugin:dir}/rust/plist-tool/Cargo.toml\" -- format",
-        "platforms": [
-          "macos",
-          "linux",
-          "windows"
-        ],
-        "formatOnSave": false
-      }
-    ],
     "commands": [
       {
         "id": "convert-to-xml",
@@ -59,7 +47,7 @@
         ],
         "shell": false,
         "in": "background",
-        "output": "none",
+        "output": "notify",
         "save": "file",
         "when": {
           "extensions": [

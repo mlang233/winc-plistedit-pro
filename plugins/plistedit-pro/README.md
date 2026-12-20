@@ -1,6 +1,6 @@
 # PlistEdit Pro support for Winc
 
-This plugin adds a visible **Convert plist to XML** toolbar/menu action for Apple property lists, including binary `com.apple.HIToolbox.plist` files. It also adds validation and XML formatting.
+This plugin adds a visible **Convert plist to XML** toolbar/menu action for Apple property lists, including binary `com.apple.HIToolbox.plist` files. It also adds plist validation.
 
 ## Important for binary plists
 
