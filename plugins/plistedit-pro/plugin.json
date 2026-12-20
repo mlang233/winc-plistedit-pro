@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "deeix.plistedit-pro",
   "name": "PlistEdit Pro for Apple plists",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "license": "MIT",
   "winc": ">=0.2.0",
   "description": "Friendly editing support for com.apple.HIToolbox.plist and other Apple property lists.",
@@ -181,7 +181,7 @@
           "editor"
         ],
         "title": "PlistEdit Pro: Convert binary plist to XML",
-        "icon": "winc:export",
+        "icon": "winc:file-code",
         "when": {
           "extensions": [
             "plist"
@@ -207,8 +207,8 @@
       {
         "command": "convert-to-xml",
         "where": "toolbar",
-        "title": "Convert plist to XML",
-        "icon": "winc:export",
+        "title": "Convert binary plist to XML",
+        "icon": "winc:file-code",
         "when": {
           "extensions": [
             "plist"
