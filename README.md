@@ -11,4 +11,4 @@ A declarative [Winc](https://github.com/DEEIX-AI/winc) plugin for friendly editi
 
 ## Install
 
-In Winc, open **Settings → Plugins → Add Plugin** and select this repository or its `plugins/plistedit-pro` folder. Python 3 must be available as `python`.
+In Winc, open **Settings → Plugins → Add Plugin** and select this repository or its `plugins/plistedit-pro` folder. Rust and Cargo must be available as `cargo`.
