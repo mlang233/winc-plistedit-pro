@@ -13,6 +13,14 @@
     {
       "kind": "process",
       "command": "${plugin:dir}/bin/plist-tool-macos"
+    },
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/bin/plist-tool-linux-x86_64"
+    },
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/bin/plist-tool-windows-x86_64.exe"
     }
   ],
   "contributes": {
@@ -32,14 +40,8 @@
       {
         "id": "convert-to-xml",
         "title": "PlistEdit Pro: Convert plist to readable XML",
-        "command": "cargo",
+        "command": "${plugin:dir}/bin/plist-tool-linux-x86_64",
         "args": [
-          "run",
-          "--quiet",
-          "--release",
-          "--manifest-path",
-          "${plugin:dir}/rust/plist-tool/Cargo.toml",
-          "--",
           "convert",
           "${file:path}"
         ],
@@ -53,21 +55,35 @@
           ]
         },
         "platforms": [
-          "linux",
+          "linux"
+        ]
+      },
+      {
+        "id": "convert-to-xml",
+        "title": "PlistEdit Pro: Convert plist to readable XML",
+        "command": "${plugin:dir}/bin/plist-tool-windows-x86_64.exe",
+        "args": [
+          "convert",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "background",
+        "output": "notify",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        },
+        "platforms": [
           "windows"
         ]
       },
       {
         "id": "validate",
         "title": "PlistEdit Pro: Validate plist",
-        "command": "cargo",
+        "command": "${plugin:dir}/bin/plist-tool-linux-x86_64",
         "args": [
-          "run",
-          "--quiet",
-          "--release",
-          "--manifest-path",
-          "${plugin:dir}/rust/plist-tool/Cargo.toml",
-          "--",
           "validate",
           "${file:path}"
         ],
@@ -80,7 +96,26 @@
           ]
         },
         "platforms": [
-          "linux",
+          "linux"
+        ]
+      },
+      {
+        "id": "validate",
+        "title": "PlistEdit Pro: Validate plist",
+        "command": "${plugin:dir}/bin/plist-tool-windows-x86_64.exe",
+        "args": [
+          "validate",
+          "${file:path}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "plist"
+          ]
+        },
+        "platforms": [
           "windows"
         ]
       },
