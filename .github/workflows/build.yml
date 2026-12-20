@@ -1,0 +1,40 @@
+name: Build plugin bundles
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-14
+            target: aarch64-apple-darwin
+            binary: plist-tool-macos-arm64
+          - os: macos-14
+            target: x86_64-apple-darwin
+            binary: plist-tool-macos-x86_64
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            binary: plist-tool-linux-x86_64
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            binary: plist-tool-windows-x86_64.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - run: cargo build --release --manifest-path rust/plist-tool/Cargo.toml --target ${{ matrix.target }}
+      - name: Prepare bundle
+        shell: bash
+        run: |
+          mkdir -p bundle/plugins/plistedit-pro/bin
+          cp rust/plist-tool/target/${{ matrix.target }}/release/plist-tool* bundle/plugins/plistedit-pro/bin/${{ matrix.binary }}
+          cp plugins/plistedit-pro/plugin.json plugins/plistedit-pro/README.md bundle/plugins/plistedit-pro/
+          cp README.md LICENSE bundle/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plistedit-pro-${{ matrix.target }}
+          path: bundle
