@@ -15,7 +15,7 @@ fn convert(path: PathBuf) -> Result<(), Box<dyn std::error::Error>> {
     let value = read_path(&path)?;
     let bytes = xml(&value)?;
     let tmp = path.with_extension("plist.winc-tmp");
-    fs::write(&tmp, bytes)?;
+    fs::write(&tmp, &bytes)?;
     fs::rename(&tmp, &path)?;
     io::Write::write_all(&mut io::stdout(), &bytes)?;
     Ok(())
