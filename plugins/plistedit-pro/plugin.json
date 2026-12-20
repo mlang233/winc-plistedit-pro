@@ -4,52 +4,18 @@
   "type": "declarative",
   "id": "deeix.plistedit-pro",
   "name": "PlistEdit Pro for Apple plists",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "winc": ">=0.2.0",
   "description": "Friendly editing support for com.apple.HIToolbox.plist and other Apple property lists.",
   "permissions": ["process"],
-  "requires": [
-    { "program": "python", "message": "Install Python 3 to format and convert property lists." }
-  ],
+  "requires": [{ "program": "cargo", "message": "Install Rust and Cargo to use the plist commands." }],
   "contributes": {
-    "languages": [
-      {
-        "language": "xml",
-        "fileNames": ["com.apple.HIToolbox.plist"],
-        "editor": { "tabWidth": 2, "formatOnSave": false }
-      }
-    ],
-    "formatters": [
-      {
-        "language": "xml",
-        "command": "python \"${plugin:dir}/scripts/plist_format.py\"",
-        "platforms": ["macos", "linux", "windows"],
-        "formatOnSave": false
-      }
-    ],
+    "languages": [{ "language": "xml", "fileNames": ["com.apple.HIToolbox.plist"], "editor": { "tabWidth": 2, "formatOnSave": false } }],
+    "formatters": [{ "language": "xml", "command": "cargo run --quiet --release --manifest-path \"${plugin:dir}/rust/plist-tool/Cargo.toml\" -- format", "platforms": ["macos", "linux", "windows"], "formatOnSave": false }],
     "commands": [
-      {
-        "id": "convert-to-xml",
-        "title": "PlistEdit Pro: Convert plist to readable XML",
-        "command": "python",
-        "args": ["${plugin:dir}/scripts/plist_convert.py", "${file:path}"],
-        "shell": false,
-        "in": "background",
-        "output": "none",
-        "save": "file",
-        "when": { "extensions": ["plist"] }
-      },
-      {
-        "id": "validate",
-        "title": "PlistEdit Pro: Validate plist",
-        "command": "python",
-        "args": ["${plugin:dir}/scripts/plist_validate.py", "${file:path}"],
-        "shell": false,
-        "in": "terminal",
-        "save": "file",
-        "when": { "extensions": ["plist"] }
-      }
+      { "id": "convert-to-xml", "title": "PlistEdit Pro: Convert plist to readable XML", "command": "cargo", "args": ["run", "--quiet", "--release", "--manifest-path", "${plugin:dir}/rust/plist-tool/Cargo.toml", "--", "convert", "${file:path}"], "shell": false, "in": "background", "output": "none", "save": "file", "when": { "extensions": ["plist"] } },
+      { "id": "validate", "title": "PlistEdit Pro: Validate plist", "command": "cargo", "args": ["run", "--quiet", "--release", "--manifest-path", "${plugin:dir}/rust/plist-tool/Cargo.toml", "--", "validate", "${file:path}"], "shell": false, "in": "terminal", "save": "file", "when": { "extensions": ["plist"] } }
     ]
   }
 }
